@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Nebula Voyage</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'admin/dashboard.css' %}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>Nebula</span>
+                    <span class="logo-accent">Admin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="bookings">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Bookings</span>
+                    <span class="badge" id="pendingBookingsBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="tours">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Tours</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="accommodations">
+                    <i class="fas fa-hotel"></i>
+                    <span>Accommodations</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="mealplans">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meal Plans</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="/" class="nav-item">
+                    <i class="fas fa-globe"></i>
+                    <span>View Website</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+                <div class="header-right">
+                    <div class="admin-info">
+                        <div class="admin-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="admin-details">
+                            <span class="admin-name">Admin</span>
+                            <span class="admin-role">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">₹0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalTours">0</h3>
+                            <p>Active Tours</p>
+                        </div>
+                        <div class="stat-trend neutral">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCustomers">0</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i> 24%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Booking Trends</h3>
+                            <select id="trendPeriod">
+                                <option value="7">Last 7 Days</option>
+                                <option value="30">Last 30 Days</option>
+                                <option value="90">Last 90 Days</option>
+                            </select>
+                        </div>
+                        <canvas id="bookingTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Popular Tours</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <canvas id="popularToursChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h3>Recent Bookings</h3>
+                        <button class="view-all-btn" onclick="switchTab('bookings')">View All</button>
+                    </div>
+                    <div class="recent-table-container">
+                        <table class="recent-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Tour</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookingsBody">
+                                <tr><td colspan="6" class="loading-cell">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookingsTab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-calendar-check"></i> Manage Bookings</h2>
+                    <div class="tab-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="bookingSearch" placeholder="Search by name, email, ID...">
+                        </div>
+                        <select id="bookingStatusFilter" class="filter-select">
+                            <option value="all">All Status</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="pending">Pending</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <button class="btn-export" onclick="exportBookings()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn-refresh" onclick="loadAllBookings()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn-refresh">
+                            <i class="fas fa-sync-alt"></i> <a href="{% url 'booking_admin' %}" style="text-decoration: none; color: whitesmoke;">Go Book</a>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Tour</th>
+                                    <th>Travel Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <tr><td colspan="8" class="loading-cell">Loading bookings...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tours Tab -->
+            <div id="toursTab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-map-marked-alt"></i> Manage Tours</h2>
+                    <button class="btn-primary" onclick="openTourModal()">
+                        <i class="fas fa-plus"></i> Add New Tour
+                    </button>
+                </div>
+                <div class="tours-grid" id="toursGrid">
+                    <!-- Tours will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Accommodations Tab -->
+            <div id="accommodationsTab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-hotel"></i> Manage Accommodations</h2>
+                    <button class="btn-primary" onclick="openAccommodationModal()">
+                        <i class="fas fa-plus"></i> Add Accommodation
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accommodationsTableBody">
+                            <tr><td colspan="5" class="loading-cell">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Meal Plans Tab -->
+            <div id="mealplansTab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-utensils"></i> Manage Meal Plans</h2>
+                    <button class="btn-primary" onclick="openMealPlanModal()">
+                        <i class="fas fa-plus"></i> Add Meal Plan
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mealPlansTableBody">
+                            <tr><td colspan="5" class="loading-cell">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customersTab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-users"></i> Customer Management</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="customerSearch" placeholder="Search customers...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Total Bookings</th>
+                                <th>Total Spent</th>
+                                <th>Last Booking</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <tr><td colspan="7" class="loading-cell">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settingsTab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-cog"></i> System Settings</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-percent"></i> Discount Settings</h3>
+                        <form id="discountSettingsForm">
+                            <div class="form-group">
+                                <label>Early Bird Discount (%)</label>
+                                <input type="number" id="earlyBirdDiscount" step="0.5" value="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Group Discount (%)</label>
+                                <input type="number" id="groupDiscount" step="0.5" value="15">
+                            </div>
+                            <div class="form-group">
+                                <label>Minimum Travelers for Group Discount</label>
+                                <input type="number" id="groupDiscountThreshold" value="4">
+                            </div>
+                            <button type="submit" class="btn-save">Save Changes</button>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-envelope"></i> Contact Settings</h3>
+                        <form id="contactSettingsForm">
+                            <div class="form-group">
+                                <label>Contact Email</label>
+                                <input type="email" id="contactEmail" value="info@nebulavoyage.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Support Email</label>
+                                <input type="email" id="supportEmail" value="support@nebulavoyage.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Phone</label>
+                                <input type="tel" id="contactPhone" value="+91 98765 43210">
+                            </div>
+                            <button type="submit" class="btn-save">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tour Modal -->
+    <div id="tourModal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="tourModalTitle">Add New Tour</h2>
+                <button class="modal-close" onclick="closeTourModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="tourForm">
+                    <input type="hidden" id="tourId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tour ID *</label>
+                            <input type="text" id="tourTripId" required placeholder="himalayan">
+                        </div>
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" id="tourName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location *</label>
+                            <input type="text" id="tourLocation" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price *</label>
+                            <input type="number" id="tourPrice" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Duration *</label>
+                            <input type="text" id="tourDuration" required placeholder="7 days / 6 nights">
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="url" id="tourImageUrl">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="tourDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="tourIsActive" checked>
+                            <span>Active (show on website)</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Save Tour</button>
+                        <button type="button" class="btn-cancel" onclick="closeTourModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accommodation Modal -->
+    <div id="accommodationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="accommodationModalTitle">Add Accommodation</h2>
+                <button class="modal-close" onclick="closeAccommodationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="accommodationForm">
+                    <input type="hidden" id="accommodationId">
+                    <div class="form-group">
+                        <label>Type *</label>
+                        <input type="text" id="accommodationType" required placeholder="standard, deluxe, premium, luxury">
+                    </div>
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="accommodationName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price *</label>
+                        <input type="number" id="accommodationPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="accommodationDescription" rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Save</button>
+                        <button type="button" class="btn-cancel" onclick="closeAccommodationModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal Plan Modal -->
+    <div id="mealPlanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="mealPlanModalTitle">Add Meal Plan</h2>
+                <button class="modal-close" onclick="closeMealPlanModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="mealPlanForm">
+                    <input type="hidden" id="mealPlanId">
+                    <div class="form-group">
+                        <label>Type *</label>
+                        <input type="text" id="mealPlanType" required placeholder="breakfast, halfboard, fullboard">
+                    </div>
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="mealPlanName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price *</label>
+                        <input type="number" id="mealPlanPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="mealPlanDescription" rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Save</button>
+                        <button type="button" class="btn-cancel" onclick="closeMealPlanModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Booking Modal -->
+    <div id="viewBookingModal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-receipt"></i> Booking Details</h2>
+                <button class="modal-close" onclick="closeViewBookingModal()">&times;</button>
+            </div>
+            <div id="viewBookingContent" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'admin/dashboard.js' %}"></script>
+</body>
+</html>

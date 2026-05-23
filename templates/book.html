@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Book Your Journey | Nebula Voyage</title>
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'icon.png' %}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'book.css' %}">
+</head>
+<body>
+    <div class="orb-bg"></div>
+    <div class="noise"></div>
+
+    <!-- Include Header -->
+    {% include 'header.html' %}
+
+    <main>
+        <!-- Hero Section -->
+        <section class="booking-hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i> start your adventure
+                </div>
+                <h1 class="hero-title">
+                    Book Your <span class="gradient-text">Celestial Journey</span>
+                </h1>
+                <p class="hero-desc">
+                    Secure your spot among the stars. Choose from our curated expeditions 
+                    and experience the magic of India's most breathtaking destinations.
+                </p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">15k+</div>
+                    <div class="stat-label">Happy Travelers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">124+</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Rating ⭐</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-step Booking Wizard -->
+        <div class="booking-wizard">
+            <div class="wizard-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Select Trip</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Travel Details</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Verification</div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form Section -->
+        <section class="booking-section">
+            <div class="booking-container">
+                <!-- Left Column - Trip Selection & Summary -->
+                <div class="booking-left">
+                    <!-- Step 1: Trip Selection -->
+                    <div class="step-content" id="step1">
+                        <div class="selection-header">
+                            <h3><i class="fas fa-compass"></i> Select Your Expedition</h3>
+                            <p>Choose from our most popular journeys</p>
+                        </div>
+                        
+                        <div class="trip-cards" id="tripCards">
+                            <div class="trip-card" data-trip="himalayan">
+                                <div class="trip-image" style="background-image: url('https://images.pexels.com/photos/3156413/pexels-photo-3156413.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div class="trip-info">
+                                    <div class="trip-name">Himalayan Stargaze</div>
+                                    <div class="trip-location"><i class="fas fa-map-marker-alt"></i> Ladakh, India</div>
+                                    <div class="trip-price">₹58,990</div>
+                                    <div class="trip-duration"><i class="fas fa-clock"></i> 7 days / 6 nights</div>
+                                </div>
+                                <div class="trip-select">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="trip-card" data-trip="kerala">
+                                <div class="trip-image" style="background-image: url('https://images.pexels.com/photos/2520423/pexels-photo-2520423.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div class="trip-info">
+                                    <div class="trip-name">Kerala Backwaters</div>
+                                    <div class="trip-location"><i class="fas fa-map-marker-alt"></i> Alleppey, India</div>
+                                    <div class="trip-price">₹32,500</div>
+                                    <div class="trip-duration"><i class="fas fa-clock"></i> 5 days / 4 nights</div>
+                                </div>
+                                <div class="trip-select">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="trip-card" data-trip="rajasthan">
+                                <div class="trip-image" style="background-image: url('https://images.pexels.com/photos/258117/pexels-photo-258117.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div class="trip-info">
+                                    <div class="trip-name">Rajasthan Royals</div>
+                                    <div class="trip-location"><i class="fas fa-map-marker-alt"></i> Jaisalmer, India</div>
+                                    <div class="trip-price">₹45,990</div>
+                                    <div class="trip-duration"><i class="fas fa-clock"></i> 6 days / 5 nights</div>
+                                </div>
+                                <div class="trip-select">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="trip-card" data-trip="goa">
+                                <div class="trip-image" style="background-image: url('https://images.pexels.com/photos/4354710/pexels-photo-4354710.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div class="trip-info">
+                                    <div class="trip-name">Goa Beach Escape</div>
+                                    <div class="trip-location"><i class="fas fa-map-marker-alt"></i> Goa, India</div>
+                                    <div class="trip-price">₹28,990</div>
+                                    <div class="trip-duration"><i class="fas fa-clock"></i> 4 days / 3 nights</div>
+                                </div>
+                                <div class="trip-select">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Travel Details -->
+                    <div class="step-content" id="step2" style="display: none;">
+                        <div class="selection-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Travel Details</h3>
+                            <p>Set your journey preferences</p>
+                        </div>
+                        
+                        <div class="date-section">
+                            <h4><i class="fas fa-calendar-day"></i> Travel Date *</h4>
+                            <input type="date" id="travelDate" class="date-input" min="2026-05-01">
+                        </div>
+                        
+                        <div class="travelers-section">
+                            <h4><i class="fas fa-users"></i> Travelers *</h4>
+                            <div class="traveler-controls">
+                                <div class="traveler-item">
+                                    <span>Adults (18+)</span>
+                                    <div class="counter-control">
+                                        <button class="counter-btn" data-type="adults" data-change="-1">-</button>
+                                        <span id="adultsCount" class="count">2</span>
+                                        <button class="counter-btn" data-type="adults" data-change="1">+</button>
+                                    </div>
+                                </div>
+                                <div class="traveler-item">
+                                    <span>Children (5-17)</span>
+                                    <div class="counter-control">
+                                        <button class="counter-btn" data-type="children" data-change="-1">-</button>
+                                        <span id="childrenCount" class="count">0</span>
+                                        <button class="counter-btn" data-type="children" data-change="1">+</button>
+                                    </div>
+                                </div>
+                                <div class="traveler-item">
+                                    <span>Infants (0-4)</span>
+                                    <div class="counter-control">
+                                        <button class="counter-btn" data-type="infants" data-change="-1">-</button>
+                                        <span id="infantsCount" class="count">0</span>
+                                        <button class="counter-btn" data-type="infants" data-change="1">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accommodation-section">
+                            <h4><i class="fas fa-hotel"></i> Accommodation Preference</h4>
+                            <select id="accommodation" class="select-input">
+                                <option value="standard">Standard (3-star)</option>
+                                <option value="deluxe">Deluxe (4-star)</option>
+                                <option value="premium">Premium (5-star) + ₹15,000</option>
+                                <option value="luxury">Luxury Suite + ₹30,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="meal-section">
+                            <h4><i class="fas fa-utensils"></i> Meal Plan</h4>
+                            <div class="meal-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="mealPlan" value="breakfast" checked>
+                                    <span>Breakfast Only</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="mealPlan" value="halfboard">
+                                    <span>Half Board (Breakfast + Dinner)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="mealPlan" value="fullboard">
+                                    <span>Full Board (All Meals) + ₹8,000</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Personal Information -->
+                    <div class="step-content" id="step3" style="display: none;">
+                        <div class="selection-header">
+                            <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                            <p>Your identification details</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" id="fullName" placeholder="As per government ID" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-alt"></i> Date of Birth *</label>
+                                <input type="date" id="dob" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-venus-mars"></i> Gender</label>
+                                <select id="gender">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email Address *</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Residential Address *</label>
+                            <textarea id="address" rows="2" placeholder="Street address, city, state, PIN code" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Verification Documents -->
+                    <div class="step-content" id="step4" style="display: none;">
+                        <div class="selection-header">
+                            <h3><i class="fas fa-id-card"></i> Document Verification</h3>
+                            <p>Upload required documents for travel</p>
+                        </div>
+                        
+                        <div class="upload-section">
+                            <div class="upload-box" id="userPhotoUpload">
+                                <div class="upload-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="upload-text">User Photo</div>
+                                <div class="upload-subtext">Upload your recent photograph</div>
+                                <input type="file" id="userPhoto" accept="image/*" capture="environment">
+                                <div class="upload-preview" id="userPhotoPreview"></div>
+                            </div>
+                            
+                            <div class="upload-box" id="aadharUpload">
+                                <div class="upload-icon">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <div class="upload-text">Aadhar Card</div>
+                                <div class="upload-subtext">Upload front & back (PDF/Image)</div>
+                                <input type="file" id="aadharCard" accept="image/*,.pdf" multiple>
+                                <div class="upload-preview" id="aadharPreview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="aadhar-section">
+                            <h4><i class="fas fa-qrcode"></i> Aadhar Number *</h4>
+                            <input type="text" id="aadharNumber" class="aadhar-input" placeholder="XXXX-XXXX-XXXX" maxlength="14">
+                        </div>
+                        
+                        <div class="emergency-section">
+                            <h4><i class="fas fa-ambulance"></i> Emergency Contact</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="emergencyName" placeholder="Emergency Contact Name">
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" id="emergencyPhone" placeholder="Emergency Phone Number">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Payment -->
+                    <div class="step-content" id="step5" style="display: none;">
+                        <div class="selection-header">
+                            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                            <p>Secure payment options</p>
+                        </div>
+                        
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <div class="payment-card">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Credit/Debit Card</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="upi">
+                                <div class="payment-card">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>UPI / QR Code</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="netbanking">
+                                <div class="payment-card">
+                                    <i class="fas fa-university"></i>
+                                    <span>Net Banking</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="wallet">
+                                <div class="payment-card">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>Digital Wallet</span>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- Card Details -->
+                        <div class="payment-details" id="cardDetails">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="password" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="Name on card">
+                            </div>
+                        </div>
+                        
+                        <!-- UPI Details -->
+                        <div class="payment-details" id="upiDetails" style="display: none;">
+                            <div class="upi-options">
+                                <div class="upi-apps">
+                                    <button type="button" class="upi-app" data-upi="googlepay">
+                                        <i class="fab fa-google" style="font-size: 2rem; color: #4285F4;"></i>
+                                        <span>Google Pay</span>
+                                    </button>
+                                    <button type="button" class="upi-app" data-upi="phonepe">
+                                        <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #5F259F;"></i>
+                                        <span>PhonePe</span>
+                                    </button>
+                                    <button type="button" class="upi-app" data-upi="paytm">
+                                        <i class="fas fa-wallet" style="font-size: 2rem; color: #00BAF2;"></i>
+                                        <span>Paytm</span>
+                                    </button>
+                                    <button type="button" class="upi-app" data-upi="amazonpay">
+                                        <i class="fab fa-amazon" style="font-size: 2rem; color: #FF9900;"></i>
+                                        <span>Amazon Pay</span>
+                                    </button>
+                                </div>
+                                <div class="upi-qr-section">
+                                    <div class="qr-code">
+                                        <i class="fas fa-qrcode"></i>
+                                        <div class="qr-placeholder">Scan QR Code</div>
+                                        <div class="qr-amount">Amount: <span id="qrAmount">₹0</span></div>
+                                    </div>
+                                    <div class="upi-id-section">
+                                        <label>UPI ID / VPA</label>
+                                        <input type="text" id="upiId" placeholder="example@okhdfcbank">
+                                        <button type="button" id="verifyUpi" class="verify-btn">Verify</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Net Banking Details -->
+                        <div class="payment-details" id="netbankingDetails" style="display: none;">
+                            <div class="bank-list">
+                                <h4>Select Your Bank</h4>
+                                <div class="bank-grid">
+                                    <label class="bank-option">
+                                        <input type="radio" name="bank" value="sbi">
+                                        <div class="bank-card">
+                                            <i class="fas fa-building"></i>
+                                            <span>State Bank of India</span>
+                                        </div>
+                                    </label>
+                                    <label class="bank-option">
+                                        <input type="radio" name="bank" value="hdfc">
+                                        <div class="bank-card">
+                                            <i class="fas fa-building"></i>
+                                            <span>HDFC Bank</span>
+                                        </div>
+                                    </label>
+                                    <label class="bank-option">
+                                        <input type="radio" name="bank" value="icici">
+                                        <div class="bank-card">
+                                            <i class="fas fa-building"></i>
+                                            <span>ICICI Bank</span>
+                                        </div>
+                                    </label>
+                                    <label class="bank-option">
+                                        <input type="radio" name="bank" value="axis">
+                                        <div class="bank-card">
+                                            <i class="fas fa-building"></i>
+                                            <span>Axis Bank</span>
+                                        </div>
+                                    </label>
+                                    <label class="bank-option">
+                                        <input type="radio" name="bank" value="kotak">
+                                        <div class="bank-card">
+                                            <i class="fas fa-building"></i>
+                                            <span>Kotak Mahindra</span>
+                                        </div>
+                                    </label>
+                                    <label class="bank-option">
+                                        <input type="radio" name="bank" value="yes">
+                                        <div class="bank-card">
+                                            <i class="fas fa-building"></i>
+                                            <span>Yes Bank</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="netbanking-login">
+                                <div class="form-group">
+                                    <label>Net Banking User ID</label>
+                                    <input type="text" id="netbankingUserId" placeholder="Enter your user ID">
+                                </div>
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <input type="password" id="netbankingPassword" placeholder="Enter your password">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Digital Wallet Details -->
+                        <div class="payment-details" id="walletDetails" style="display: none;">
+                            <div class="wallet-options">
+                                <label class="wallet-option">
+                                    <input type="radio" name="wallet" value="paytm">
+                                    <div class="wallet-card">
+                                        <i class="fas fa-wallet"></i>
+                                        <span>Paytm Wallet</span>
+                                        <small>Balance: ₹5,000</small>
+                                    </div>
+                                </label>
+                                <label class="wallet-option">
+                                    <input type="radio" name="wallet" value="amazon">
+                                    <div class="wallet-card">
+                                        <i class="fab fa-amazon"></i>
+                                        <span>Amazon Pay</span>
+                                        <small>Balance: ₹3,200</small>
+                                    </div>
+                                </label>
+                                <label class="wallet-option">
+                                    <input type="radio" name="wallet" value="mobikwik">
+                                    <div class="wallet-card">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span>MobiKwik</span>
+                                        <small>Balance: ₹1,500</small>
+                                    </div>
+                                </label>
+                                <label class="wallet-option">
+                                    <input type="radio" name="wallet" value="freecharge">
+                                    <div class="wallet-card">
+                                        <i class="fas fa-charging-station"></i>
+                                        <span>FreeCharge</span>
+                                        <small>Balance: ₹2,800</small>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="wallet-mobile">
+                                <div class="form-group">
+                                    <label>Mobile Number (Registered with Wallet)</label>
+                                    <input type="tel" id="walletMobile" placeholder="Enter mobile number">
+                                </div>
+                                <div class="form-group">
+                                    <label>OTP</label>
+                                    <div class="otp-input-group">
+                                        <input type="text" id="walletOtp" placeholder="Enter OTP" maxlength="6">
+                                        <button type="button" id="sendOtpBtn" class="send-otp-btn">Send OTP</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="termsCheckbox" required>
+                                <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="step-navigation">
+                        <button class="btn-prev" id="prevBtn" style="display: none;">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn-next" id="nextBtn">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-submit" id="submitBtn" style="display: none;">
+                            Confirm & Pay <i class="fas fa-lock"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Live Booking Summary -->
+                <div class="booking-right">
+                    <div class="booking-summary" id="bookingSummary">
+                        <div class="summary-header">
+                            <i class="fas fa-receipt"></i> Booking Summary
+                            <span class="summary-badge">Live</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Selected Trip:</span>
+                            <span id="summaryTrip">None selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Travel Date:</span>
+                            <span id="summaryDate">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Accommodation:</span>
+                            <span id="summaryAccommodation">Standard</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Meal Plan:</span>
+                            <span id="summaryMeal">Breakfast Only</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Travelers:</span>
+                            <span id="summaryTravelers">2 Adults</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-item">
+                            <span>Base Price:</span>
+                            <span id="summaryBasePrice">₹0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Accommodation Upgrade:</span>
+                            <span id="summaryAccommodationPrice">₹0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Meal Plan Upgrade:</span>
+                            <span id="summaryMealPrice">₹0</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total Amount:</span>
+                            <span id="summaryTotal">₹0</span>
+                        </div>
+                        <div class="summary-note">
+                            <i class="fas fa-shield-alt"></i> Secure payment & free cancellation
+                        </div>
+                    </div>
+                    
+                    <!-- Travel Tips -->
+                    <div class="travel-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Travel Tips</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Book 30 days in advance for best prices</li>
+                            <li><i class="fas fa-check-circle"></i> Group of 4+ gets 10% discount</li>
+                            <li><i class="fas fa-check-circle"></i> Early bird offer: 15% off on full payment</li>
+                            <li><i class="fas fa-check-circle"></i> Flexible cancellation up to 7 days before</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Book With Us Section -->
+        <section class="why-book">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-star"></i> why choose us</span>
+                <h2>Book with <span class="gradient-text">Confidence</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Secure Booking</h4>
+                    <p>256-bit SSL encryption for safe transactions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Dedicated travel concierge round the clock</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h4>Best Price Guarantee</h4>
+                    <p>We match any legitimate competitor price</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h4>Free Cancellation</h4>
+                    <p>Up to 30 days before departure</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Include Footer -->
+    {% include 'footer.html' %}
+
+    <script src="{% static 'book.js' %}"></script>
+</body>
+</html>

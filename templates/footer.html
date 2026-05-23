@@ -1,0 +1,178 @@
+<footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo-footer">
+                    <i class="fas fa-meteor"></i> NEBULA VOYAGE
+                </div>
+                <p>crafting dark-sky adventures & conscious exploration since 2023.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="#">All trips</a>
+                <a href="#">Group expeditions</a>
+                <a href="#">Solo journeys</a>
+                <a href="#">Gear shop</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Travel guide</a>
+                <a href="#">Safety & sustainability</a>
+                <a href="#">FAQ</a>
+                <a href="#">Newsletter</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookie policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NEBULA VOYAGE — dark UI concept. all rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <style>
+        footer {
+    background: #06080e;
+    border-top: 1px solid rgba(95,126,242,0.1);
+    padding: 3rem 2rem 1rem;
+    margin-top: 2rem;
+}
+
+:root {
+    --bg-deep: #0a0c12;
+    --bg-elevated: #10131c;
+    --bg-card: rgba(18, 22, 32, 0.75);
+    --border-glow: rgba(80, 150, 255, 0.2);
+    --accent-primary: #5f7ef2;
+    --accent-glow: #3b5ad9;
+    --accent-neon: #8a6eff;
+    --text-primary: #f0f3fa;
+    --text-secondary: #b9c2d9;
+    --text-muted: #6f7c91;
+    --gradient-1: linear-gradient(135deg, #2b2f47 0%, #161a2b 100%);
+    --gradient-accent: linear-gradient(120deg, #5f7ef2, #a45ee5);
+    --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 15px rgba(95, 126, 242, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-deep);
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.footer-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+}
+
+.logo-footer {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.footer-col p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.social-icons a {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+
+.social-icons a:hover {
+    color: var(--accent-primary);
+}
+
+.footer-col h4 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-col a {
+    display: block;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.footer-col a:hover {
+    color: var(--accent-primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 950px) {
+    .nav-links {
+        display: none;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .hero-title {
+        font-size: 2.7rem;
+    }
+    .stats-row {
+        gap: 1.5rem;
+    }
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    .glass-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    .destinations-grid, .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

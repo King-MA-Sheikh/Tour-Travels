@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Destination | Himalayan Stargaze - Nebula Voyage</title>
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'icon.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'destination.css' %}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main>
+        <!-- hero destination section -->
+        <section class="dest-hero" id="destHero">
+            <div class="dest-hero-overlay"></div>
+            <div class="dest-hero-content">
+                <div class="breadcrumb">
+                    <a href="#">Home</a> <i class="fas fa-chevron-right"></i>
+                    <a href="#">Destinations</a> <i class="fas fa-chevron-right"></i>
+                    <span>Himalayan Stargaze</span>
+                </div>
+                <h1 class="dest-title">Himalayan <span class="gradient-text">Stargaze</span></h1>
+                <div class="dest-location-badge">
+                    <i class="fas fa-map-marker-alt"></i> Ladakh, India
+                    <span class="rating"><i class="fas fa-star"></i> 4.9 (328 reviews)</span>
+                </div>
+                <p class="dest-tagline">Witness the clearest night skies on Earth, nestled in the world's highest desert.</p>
+                <div class="dest-quick-info">
+                    <div class="info-item"><i class="fas fa-clock"></i> 7 days / 6 nights</div>
+                    <div class="info-item"><i class="fas fa-users"></i> Max 12 guests</div>
+                    <div class="info-item"><i class="fas fa-moon"></i> Dark sky certified</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- destination details grid -->
+        <section class="dest-details">
+            <div class="details-container">
+                <div class="main-content">
+                    <div class="overview-card glass-card">
+                        <h2><i class="fas fa-globe-asia"></i> Overview</h2>
+                        <p>Perched at 11,000 feet, the Himalayan Stargaze expedition takes you to the pristine landscapes of Ladakh — a cold desert where light pollution is virtually non-existent. Spend your nights under a blanket of billions of stars, guided by expert astronomers and local cultural storytellers. During the day, explore ancient monasteries, high-altitude lakes, and interact with the resilient local communities.</p>
+                        <p>This journey combines astrophotography workshops, meditation under the stars, and luxury camps equipped with heated domes — perfect for stargazing even in sub-zero temperatures.</p>
+                    </div>
+
+                    <div class="itinerary-card glass-card">
+                        <h2><i class="fas fa-calendar-alt"></i> Itinerary Highlights</h2>
+                        <div class="itinerary-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 1</div>
+                                <div class="timeline-desc">Arrival in Leh | Acclimatization & Welcome Dinner under Stars</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 2</div>
+                                <div class="timeline-desc">Shanti Stupa | Astro-photography 101 Workshop</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 3</div>
+                                <div class="timeline-desc">Magnetic Hill | Night Sky Safari with Telescope</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 4</div>
+                                <div class="timeline-desc">Pangong Lake Expedition | Campfire & Storytelling</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 5</div>
+                                <div class="timeline-desc">Hemis Monastery | Stargazing & Constellation Mapping</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 6</div>
+                                <div class="timeline-desc">Leh Market Exploration | Farewell Celestial Dinner</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-day">Day 7</div>
+                                <div class="timeline-desc">Departure | Sunrise Meditation & Transfer</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-mini glass-card">
+                        <h2><i class="fas fa-images"></i> Visual Journey</h2>
+                        <div class="mini-gallery-grid" id="miniGallery"></div>
+                    </div>
+
+                    <div class="faq-card glass-card">
+                        <h2><i class="fas fa-question-circle"></i> Frequently Asked</h2>
+                        <div class="faq-list" id="faqContainer">
+                            <div class="faq-item">
+                                <div class="faq-question">What's the best time to visit? <i class="fas fa-chevron-down"></i></div>
+                                <div class="faq-answer">May to September offers the clearest skies. Temperatures range from 5°C to 20°C during day, dropping to -5°C at night.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">Is altitude sickness a concern? <i class="fas fa-chevron-down"></i></div>
+                                <div class="faq-answer">Our itinerary includes proper acclimatization days, oxygen support, and medical staff on standby. Most guests adapt well.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">What's included in the package? <i class="fas fa-chevron-down"></i></div>
+                                <div class="faq-answer">Accommodation (luxury camps + hotel), all meals, telescope sessions, expert guide, internal transfers, and photography workshop.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- sidebar - booking card -->
+                <div class="sidebar">
+                    <div class="booking-card glass-card sticky">
+                        <h3>Book this odyssey</h3>
+                        <div class="price-display">
+                            <span class="original-price">₹78,990</span>
+                            <span class="discount-price">₹58,990</span>
+                            <span class="tax-text">+5% GST | per person</span>
+                        </div>
+                        <div class="date-picker">
+                            <label><i class="fas fa-calendar"></i> Choose your departure</label>
+                            <select id="departureSelect">
+                                <option>June 15, 2025 (6 spots left)</option>
+                                <option>July 10, 2025 (8 spots left)</option>
+                                <option>August 5, 2025 (4 spots left)</option>
+                                <option>September 20, 2025 (12 spots left)</option>
+                            </select>
+                        </div>
+                        <div class="guest-selector">
+                            <label><i class="fas fa-user-friends"></i> Number of travelers</label>
+                            <div class="guest-control">
+                                <button id="decGuest">-</button>
+                                <span id="guestCount">2</span>
+                                <button id="incGuest">+</button>
+                            </div>
+                        </div>
+                        <div class="total-price" id="totalPriceBox">
+                            Total: <span id="totalAmount">₹1,17,980</span>
+                        </div>
+                        <button class="btn-book" id="bookNowBtn">Reserve your seat <i class="fas fa-arrow-right"></i></button>
+                        <div class="secure-note"><i class="fas fa-lock"></i> Secure booking · Free cancellation up to 14 days</div>
+                        <div class="contact-support"><i class="fas fa-headset"></i> 24/7 concierge: +91 98765 43210</div>
+                    </div>
+                    
+                    <div class="inclusion-card glass-card">
+                        <h4><i class="fas fa-check-circle"></i> Inclusions</h4>
+                        <ul>
+                            <li><i class="fas fa-bed"></i> 6 nights luxury accommodation</li>
+                            <li><i class="fas fa-utensils"></i> All meals (local & international)</li>
+                            <li><i class="fas fa-telescope"></i> Telescope & astronomy guide</li>
+                            <li><i class="fas fa-car"></i> Airport transfers + sightseeing</li>
+                            <li><i class="fas fa-camera"></i> Astrophotography workshop</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- similar destinations -->
+        <section class="similar-destinations">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-compass"></i> you may also like</span>
+                <h2>Similar <span class="gradient-text">Dark Sky Escapes</span></h2>
+            </div>
+            <div class="similar-grid" id="similarGrid"></div>
+        </section>
+    </main>
+
+    <!-- Footer - exactly matching home page style -->
+    {% include 'footer.html' %}
+
+    <script src="{% static 'destination.js' %}"></script>
+</body>
+</html>

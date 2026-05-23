@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Contact | Nebula Voyage - Let's Connect</title>
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'icon.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main>
+        <!-- hero section -->
+        <section class="contact-hero">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span>📞 let's connect</span>
+            </div>
+            <h1 class="hero-title">
+                Start your <span class="gradient-text">journey</span><br>with us today
+            </h1>
+            <p class="hero-desc">
+                Whether you have a question about our expeditions, need a custom itinerary, 
+                or just want to say hello — our team is here to help you plan your next adventure.
+            </p>
+        </section>
+
+        <!-- contact info cards -->
+        <section class="contact-info-section">
+            <div class="contact-grid">
+                <div class="contact-card glass-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Phone & WhatsApp</h3>
+                    <p>Mon - Fri, 9AM - 8PM IST</p>
+                    <a href="tel:+919876543210" class="contact-link">+91 98765 43210</a>
+                    <a href="https://wa.me/919876543210" class="contact-link wa"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a>
+                </div>
+                <div class="contact-card glass-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>Response within 24 hours</p>
+                    <a href="mailto:hello@nebulavoyage.com" class="contact-link">hello@nebulavoyage.com</a>
+                    <a href="mailto:expeditions@nebulavoyage.com" class="contact-link">expeditions@nebulavoyage.com</a>
+                </div>
+                <div class="contact-card glass-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visit Our Studio</h3>
+                    <p>By appointment only</p>
+                    <p class="address">Level 2, Nebula Tower,<br>MG Road, Bengaluru - 560001<br>Karnataka, India</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- contact form and map section -->
+        <section class="contact-form-section">
+            <div class="form-container">
+                <div class="form-card glass-card">
+                    <h2>Send us a <span class="gradient-text">message</span></h2>
+                    <p class="form-subtitle">We'll get back to you within 24 hours</p>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="hello@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject"><i class="fas fa-tag"></i> Subject *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="booking">Booking Inquiry</option>
+                                    <option value="custom">Custom Expedition</option>
+                                    <option value="support">Support</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message"><i class="fas fa-comment"></i> Your Message *</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your dream adventure..." required></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Subscribe to our newsletter for travel inspiration and exclusive offers</label>
+                        </div>
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span>Send Message</span> <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <p class="form-note"><i class="fas fa-lock"></i> Your information is secure. We never share your data.</p>
+                    </form>
+                </div>
+
+                <!-- map section -->
+                <div class="map-card glass-card">
+                    <h2>Find <span class="gradient-text">us</span></h2>
+                    <div class="map-container" id="mapContainer">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p>Nebula Voyage Studio<br>Bengaluru, India</p>
+                            <button class="map-btn" id="mapBtn"><i class="fas fa-directions"></i> Get Directions</button>
+                        </div>
+                    </div>
+                    <div class="hours-card">
+                        <h4><i class="fas fa-clock"></i> Business Hours</h4>
+                        <ul class="hours-list">
+                            <li><span>Monday - Friday:</span><span>9:00 AM - 8:00 PM IST</span></li>
+                            <li><span>Saturday:</span><span>10:00 AM - 4:00 PM IST</span></li>
+                            <li><span>Sunday:</span><span>Closed (Emergency support available)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- emergency support section -->
+        <section class="emergency-section">
+            <div class="emergency-card glass-card">
+                <div class="emergency-icon">
+                    <i class="fas fa-life-ring"></i>
+                </div>
+                <div class="emergency-content">
+                    <h3>24/7 Emergency Support</h3>
+                    <p>For urgent matters during your expedition, our global support team is always available.</p>
+                    <div class="emergency-contacts">
+                        <a href="tel:+18001234567"><i class="fas fa-phone-alt"></i> Toll Free: 1-800-123-4567</a>
+                        <a href="https://wa.me/919876543210"><i class="fab fa-whatsapp"></i> WhatsApp Emergency: +91 98765 43210</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- faq section -->
+        <section class="contact-faq">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-question-circle"></i> frequently asked</span>
+                <h2>Quick <span class="gradient-text">answers</span></h2>
+            </div>
+            <div class="faq-grid" id="faqGrid">
+                <div class="faq-card glass-card">
+                    <div class="faq-question">
+                        <h4>How do I book an expedition?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can book directly through our website by selecting your preferred expedition and clicking "Book Now". You can also contact our travel consultants via phone or email for personalized assistance.</p>
+                    </div>
+                </div>
+                <div class="faq-card glass-card">
+                    <div class="faq-question">
+                        <h4>What is your cancellation policy?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cancellations made 30+ days before departure receive 90% refund, 15-29 days receive 50% refund, and within 14 days are non-refundable. We also offer travel protection plans.</p>
+                    </div>
+                </div>
+                <div class="faq-card glass-card">
+                    <div class="faq-question">
+                        <h4>Do you offer custom itineraries?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our team specializes in crafting personalized expeditions based on your interests, timeline, and budget. Fill out the contact form and mention "Custom Itinerary" in the subject.</p>
+                    </div>
+                </div>
+                <div class="faq-card glass-card">
+                    <div class="faq-question">
+                        <h4>Is travel insurance included?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Travel insurance is not automatically included but is highly recommended. We offer optional travel protection plans that cover trip cancellation, medical emergencies, and gear loss.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer matching home page -->
+    {% include 'footer.html' %}
+
+    <script src="{% static 'contact.js' %}"></script>
+</body>
+</html>

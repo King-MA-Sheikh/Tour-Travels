@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 10px;">
+            <h1>Nebula Voyage</h1>
+            <h2>Booking Confirmation</h2>
+            <p style="font-size: 14px;">Booking ID: {{ booking.booking_id }}</p>
+        </div>
+        
+        <div style="padding: 30px;">
+            <h3>Dear {{ customer_name }},</h3>
+            <p>Thank you for booking with Nebula Voyage! Your journey has been confirmed.</p>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h3 style="margin-top: 0;">Trip Details</h3>
+                <p><strong>Trip:</strong> {{ trip_name }}</p>
+                <p><strong>Travel Date:</strong> {{ travel_date }}</p>
+                <p><strong>Total Amount:</strong> ₹{{ total_amount }}</p>
+            </div>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h3 style="margin-top: 0;">Important Information</h3>
+                <ul>
+                    <li>Please carry valid ID proof</li>
+                    <li>Check-in 2 hours before departure</li>
+                    <li>For assistance, contact: support@nebulavoyage.com</li>
+                </ul>
+            </div>
+            
+            <p>You can view your booking details anytime in your account.</p>
+            
+            <p>Safe travels!<br>
+            <strong>Nebula Voyage Team</strong></p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; color: #666; font-size: 12px;">
+            <p>© 2024 Nebula Voyage. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

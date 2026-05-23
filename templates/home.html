@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nebula Travels | Dark UI Adventure | India Explorer</title>
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'icon.png' %}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+    <div class="orb-bg"></div>
+    <div class="noise"></div>
+
+    <!-- Include Header -->
+    {% include 'header.html' %}
+
+    <main>
+        <!-- hero section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span>✨ explore beyond limits | India's finest</span>
+            </div>
+            <h1 class="hero-title">
+                Where darkness <br> meets <span class="gradient-text">infinite horizons</span>
+            </h1>
+            <p class="hero-desc">
+                Immerse yourself in celestial journeys — from Himalayan nights to Kerala backwaters. 
+                We design transformative travel experiences for the modern explorer.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="exploreBtn">
+                    <span>Start journey</span> <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-secondary" id="watchBtn">
+                    <i class="fas fa-play"></i> Watch film
+                </button>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3><span class="counter" data-target="124">0</span>+</h3>
+                    <p>unique destinations</p>
+                </div>
+                <div class="stat-card">
+                    <h3><span class="counter" data-target="15">0</span>k+</h3>
+                    <p>happy voyagers</p>
+                </div>
+                <div class="stat-card">
+                    <h3><span class="counter" data-target="48">0</span>h</h3>
+                    <p>concierge support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- featured destinations with INR currency -->
+        <section class="destinations">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-compass"></i> curated escapes</span>
+                <h2>Featured <span class="gradient-text">odysseys</span></h2>
+            </div>
+            <div class="destinations-grid" id="destinationsGrid"></div>
+        </section>
+
+        <!-- GALLERY SECTION - stunning high-quality images -->
+        <section class="gallery-section">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-images"></i> visual chronicles</span>
+                <h2>Experience <span class="gradient-text">India through lens</span></h2>
+                <p class="gallery-subtitle">witness the magic of incredible landscapes</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- gallery images will be populated with JS -->
+            </div>
+        </section>
+
+        <!-- immersive cta -->
+        <section class="immersive-cta">
+            <div class="cta-card glass-card">
+                <div class="cta-content">
+                    <span class="cta-mini">limited edition</span>
+                    <h3>midnight aurora expedition</h3>
+                    <p>7 days · norway · private igloo stays · northern lights guarantee</p>
+                    <button class="btn-cta">reserve your capsule <i class="fas fa-arrow-up-right-from-square"></i></button>
+                </div>
+                <div class="cta-visual">
+                    <div class="aurora-glow"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Include Footer -->
+    {% include 'footer.html' %}
+
+    <script src="{% static 'home.js' %}"></script>
+    <script>
+        // ensure content loads even if external JS delayed
+        (function() {
+            if(typeof initFullUI === 'undefined') {
+                setTimeout(() => {
+                    if(document.getElementById('destinationsGrid') && document.getElementById('destinationsGrid').children.length === 0) {
+                        loadDestinationsINR();
+                        loadGallery();
+                        initCounters();
+                    }
+                }, 100);
+            }
+        })();
+
+        function loadDestinationsINR() {
+            const grid = document.getElementById('destinationsGrid');
+            if(!grid) return;
+            const destinations = [
+                { name: 'Himalayan Stargaze', location: 'Ladakh, India', price: '₹58,990', image: 'https://images.pexels.com/photos/3156413/pexels-photo-3156413.jpeg?auto=compress&cs=tinysrgb&w=600', icon: 'fa-mountain', badge: 'dark sky reserve' },
+                { name: 'Kerala Backwaters', location: 'Alleppey, India', price: '₹32,500', image: 'https://images.pexels.com/photos/2520423/pexels-photo-2520423.jpeg?auto=compress&cs=tinysrgb&w=600', icon: 'fa-water', badge: 'tranquil escape' },
+                { name: 'Rajasthan Royals', location: 'Jaisalmer, India', price: '₹45,990', image: 'https://images.pexels.com/photos/258117/pexels-photo-258117.jpeg?auto=compress&cs=tinysrgb&w=600', icon: 'fa-sand-castle', badge: 'desert saga' }
+            ];
+            grid.innerHTML = destinations.map(d => `
+                <div class="dest-card">
+                    <div class="card-img" style="background-image: url('${d.image}'); background-size: cover; background-position: center;"></div>
+                    <div class="card-badge">${d.badge}</div>
+                    <div class="card-content">
+                        <div class="card-loc"><i class="fas ${d.icon}"></i> ${d.location}</div>
+                        <h4>${d.name}</h4>
+                        <div class="card-footer">
+                            <span class="price">${d.price}</span>
+                            <button class="card-btn">details <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            if(!galleryGrid) return;
+            const galleryItems = [
+                { url: 'https://images.pexels.com/photos/62348/pexels-photo-62348.jpeg?auto=compress&cs=tinysrgb&w=800', title: 'Taj Mahal at Dusk', location: 'Agra' },
+                { url: 'https://images.pexels.com/photos/3361624/pexels-photo-3361624.jpeg?auto=compress&cs=tinysrgb&w=800', title: 'Varanasi Ghats', location: 'Varanasi' },
+                { url: 'https://images.pexels.com/photos/3717126/pexels-photo-3717126.jpeg?auto=compress&cs=tinysrgb&w=800', title: 'Hawa Mahal', location: 'Jaipur' },
+                { url: 'https://images.pexels.com/photos/1615882/pexels-photo-1615882.jpeg?auto=compress&cs=tinysrgb&w=800', title: 'Kerala Houseboat', location: 'Kerala' },
+                { url: 'https://images.pexels.com/photos/1405624/pexels-photo-1405624.jpeg?auto=compress&cs=tinysrgb&w=800', title: 'Himalayan Peaks', location: 'Himachal' },
+                { url: 'https://images.pexels.com/photos/4354710/pexels-photo-4354710.jpeg?auto=compress&cs=tinysrgb&w=800', title: 'Goa Beaches', location: 'Goa' }
+            ];
+            galleryGrid.innerHTML = galleryItems.map(item => `
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('${item.url}');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>${item.title}</h4>
+                            <p><i class="fas fa-map-marker-alt"></i> ${item.location}</p>
+                            <button class="gallery-btn">explore <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    let current = parseInt(counter.innerText) || 0;
+                    const increment = target / 45;
+                    if(current < target) {
+                        current = Math.ceil(current + increment);
+                        counter.innerText = current;
+                        setTimeout(updateCount, 25);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+        window.loadDestinationsINR = loadDestinationsINR;
+        window.loadGallery = loadGallery;
+        window.initCounters = initCounters;
+    </script>
+</body>
+</html>

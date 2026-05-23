@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Expeditions | Nebula Voyage - Epic Adventures</title>
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'icon.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'expeditions.css' %}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main>
+        <!-- hero section -->
+        <section class="expeditions-hero">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span>🏔️ epic adventures await</span>
+            </div>
+            <h1 class="hero-title">
+                Beyond the <span class="gradient-text">ordinary</span><br> expeditions that transform
+            </h1>
+            <p class="hero-desc">
+                From volcanic craters to frozen tundras — join our signature expeditions designed for 
+                the bold-hearted explorer. Each journey is meticulously crafted with expert guides, 
+                sustainable practices, and once-in-a-lifetime moments.
+            </p>
+            <div class="expedition-stats">
+                <div class="stat-badge"><i class="fas fa-globe-asia"></i> 15+ countries</div>
+                <div class="stat-badge"><i class="fas fa-calendar-alt"></i> 40+ departures/year</div>
+                <div class="stat-badge"><i class="fas fa-users"></i> 98% satisfaction</div>
+            </div>
+        </section>
+
+        <!-- filter section -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-title">
+                    <i class="fas fa-sliders-h"></i> Filter expeditions
+                </div>
+                <div class="filter-buttons" id="filterButtons">
+                    <button class="filter-btn active" data-filter="all">All Expeditions</button>
+                    <button class="filter-btn" data-filter="polar">Polar & Arctic</button>
+                    <button class="filter-btn" data-filter="mountain">Mountain & Alpine</button>
+                    <button class="filter-btn" data-filter="desert">Desert & Canyons</button>
+                    <button class="filter-btn" data-filter="jungle">Jungle & Rainforest</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- expeditions grid -->
+        <section class="expeditions-grid-section">
+            <div class="expeditions-grid" id="expeditionsGrid">
+                <!-- dynamic content will be loaded via JS -->
+            </div>
+        </section>
+
+        <!-- featured expedition banner -->
+        <section class="featured-expedition">
+            <div class="featured-card">
+                <div class="featured-badge">🔥 featured expedition</div>
+                <div class="featured-content">
+                    <div class="featured-info">
+                        <h2>Midnight Aurora <span class="gradient-text">Quest</span></h2>
+                        <div class="featured-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Tromsø, Norway</span>
+                            <span><i class="fas fa-clock"></i> 10 days / 9 nights</span>
+                            <span><i class="fas fa-moon"></i> Aurora guarantee</span>
+                        </div>
+                        <p>Chase the Northern Lights across the Arctic Circle. Stay in glass igloos, 
+                           ride husky sleds, and witness nature's most spectacular light show with 
+                           professional astro-photographers.</p>
+                        <div class="featured-price">
+                            <span class="price-label">from</span>
+                            <span class="price-value">₹1,89,990</span>
+                            <span class="price-tax">+5% GST</span>
+                        </div>
+                        <button class="btn-featured" id="featuredBtn">Explore expedition <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="featured-image">
+                        <div class="aurora-animation"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- why choose us section -->
+        <section class="why-choose">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-medal"></i> why voyagers choose us</span>
+                <h2>Expedition <span class="gradient-text">excellence</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                    <h4>Expert Expedition Leaders</h4>
+                    <p>Certified guides with decades of wilderness experience and local knowledge.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Sustainable Travel</h4>
+                    <p>Carbon-offset expeditions supporting local communities and conservation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
+                    <h4>Pro Photography Support</h4>
+                    <p>Professional gear advice and workshops to capture epic moments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Safety First</h4>
+                    <p>24/7 emergency support and comprehensive medical protocols.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- testimonial section -->
+        <section class="testimonials">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-comment-dots"></i> voyager stories</span>
+                <h2>What <span class="gradient-text">explorers say</span></h2>
+            </div>
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The Everest Base Camp expedition exceeded all expectations. The guides were 
+                       incredible and the attention to detail was perfect. Life-changing experience!"</p>
+                    <div class="testimonial-author">
+                        <strong>Priya Sharma</strong>
+                        <span>Everest Trek, 2024</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Chasing the Northern Lights with Nebula was magical. Glass igloos, amazing food, 
+                       and we saw auroras 4 nights in a row. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <strong>Vikram Mehta</strong>
+                        <span>Norway Aurora, 2024</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The Amazon jungle expedition was raw, real, and unforgettable. Expert naturalists 
+                       and comfortable eco-lodges. Will book again!"</p>
+                    <div class="testimonial-author">
+                        <strong>Ananya Reddy</strong>
+                        <span>Amazon Explorer, 2024</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - matching home page -->
+    {% include 'footer.html' %}
+
+    <script src="{% static 'expeditions.js' %}"></script>
+</body>
+</html>
